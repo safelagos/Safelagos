@@ -1,4 +1,4 @@
-SafeLagos 🚦
+# SafeLagos 🚦
 AI that predicts Lagos traffic jams and accidents BEFORE they happen.
 The Problem
 Every day in Lagos, millions of vehicles use the same few roads - Third Mainland Bridge, Ikorodu Road, Lekki-Epe, Apapa-Oshodi.
