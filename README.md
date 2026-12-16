@@ -20,9 +20,11 @@ Tech
 OpenStreetMap + Open-source AI + WhatsApp / SMS / USSD for low-data users.
 
 Status
-- Phase 1: WhatsApp pilot with drivers in Yaba and Ojota (in progress)
+- Phase 1: WhatsApp pilot with drivers in Yaba and Ojota (in progress): (https://chat.whatsapp.com/CF755trKvDcEn0LnOuVwE6?s=cl&p=a&iam=2)
 - Phase 2: App prototype
 - Phase 3: Pilot with 1 LASTMA zone
 
 Built in Lagos, for Lagos.
 Contact: [kunleolatunbosun@yahoo.com]
+
+https://chat.whatsapp.com/CF755trKvDcEn0LnOuVwE6?s=cl&p=a&iam=2
