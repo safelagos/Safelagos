@@ -1,0 +1,19 @@
+<button onclick="startVoice()" style="background:#27ae60">🎤 TALK - Speak Your Report</button>
+<p id="voiceText"></p>
+<script>
+function startVoice(){
+  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){ document.getElementById('voiceText').innerText="Voice no work for this browser, use Chrome."; return; }
+  let r = new Rec();
+  let lang = document.getElementById('lang').value;
+  r.lang = lang === 'yo' ? 'yo-NG' : lang === 'ig' ? 'ig-NG' : lang === 'ha' ? 'ha-NG' : 'en-NG';
+  r.onresult = e => {
+    let t = e.results[0][0].transcript;
+    document.getElementById('voiceText').innerText = "You talk: " + t;
+    let saved = JSON.parse(localStorage.getItem('reports')||'[]');
+    if(saved.length>0){ saved[saved.length-1].voice = t; localStorage.setItem('reports', JSON.stringify(saved)); }
+  };
+  r.start();
+  document.getElementById('voiceText').innerText = "I dey listen... talk now";
+}
+</script>
