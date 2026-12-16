@@ -61,3 +61,51 @@ function report(type){
   if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(p=>{saved[saved.length-1].lat=p.coords.latitude; saved[saved.length-1].lng=p.coords.longitude; localStorage.setItem('reports',JSON.stringify(saved));});}
 }
 </script></body></html>
+
+
+# SafeLagos USSD - works with Africa's Talking / Termii
+from flask import Flask, request
+app = Flask(__name__)
+reports = []
+
+@app.route("/ussd", methods=["POST"])
+def ussd():
+    text = request.form.get("text", "")
+    parts = text.split("*") if text else []
+    if text == "":
+        resp = "CON Welcome to SafeLagos\n1. Report Accident\n2. Report Flood\n3. Report Traffic\n4. Report Robbery\n5. Hear Alerts"
+    elif len(parts) == 1:
+        types = {"1":"Accident","2":"Flood","3":"Traffic","4":"Robbery"}
+        if parts[0] == "5":
+            resp = "END Alerts: Flood for Ikeja, avoid Allen Ave. Traffic for Lekki-Epe."
+        else:
+            resp = f"CON Where? Enter area\n e.g. Ikeja, Lekki, Yaba"
+            # save type temporarily in real version use session
+    elif len(parts) == 2:
+        reports.append({"type": parts[0], "area": parts[1]})
+        resp = "END Thank you! Report saved. SafeLagos go warn others. Stay safe."
+    else:
+        resp = "END Thank you!"
+    return resp
+
+if __name__ == "__main__":
+    app.run(port=5000)
+    <button onclick="startVoice()" style="background:#27ae60">🎤 TALK - Speak Your Report</button>
+<p id="voiceText"></p>
+<script>
+function startVoice(){
+  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){ document.getElementById('voiceText').innerText="Voice no work for this browser, use Chrome."; return; }
+  let r = new Rec();
+  let lang = document.getElementById('lang').value;
+  r.lang = lang === 'yo' ? 'yo-NG' : lang === 'ig' ? 'ig-NG' : lang === 'ha' ? 'ha-NG' : 'en-NG';
+  r.onresult = e => {
+    let t = e.results[0][0].transcript;
+    document.getElementById('voiceText').innerText = "You talk: " + t;
+    let saved = JSON.parse(localStorage.getItem('reports')||'[]');
+    if(saved.length>0){ saved[saved.length-1].voice = t; localStorage.setItem('reports', JSON.stringify(saved)); }
+  };
+  r.start();
+  document.getElementById('voiceText').innerText = "I dey listen... talk now";
+}
+</script>
