@@ -9,7 +9,7 @@ Every day in Lagos, millions of vehicles use the same few roads - Third Mainland
 What We Are Building
 1. **SafeLagos App** - Live traffic: Red = Go-slow, Yellow = Moving small-small, Green = Free. Voice alerts in Pidgin, Yoruba, Igbo, Hausa.
 2. **Dashboard for LASTMA / FRSC** - AI predicts accident hotspots 2 hours before using weather, time, market days, past accidents.
-3. **Community Reporters** - Drivers report with 1 button: Accident / Road blocked / Flood / Checkpoint. AI verifies if 5 people report same thing.
+3. **Community Reporters** - Drivers report with 1 button: Accident / Road blocked / Flood / Checkpoint. AI verifies if 3 people report same thing.
 
 How Reports Work
 Drivers send on WhatsApp:
@@ -26,8 +26,6 @@ Status
 
 Built in Lagos, for Lagos.
 Contact: [kunleolatunbosun@yahoo.com]
-
-https://chat.whatsapp.com/CF755trKvDcEn0LnOuVwE6?s=cl&p=a&iam=2
 
 # SafeLagos
 Community safety for Lagos — report accident, flood, traffic, robbery by voice in Pidgin, Yoruba, Igbo, Hausa. Works offline, low-data, + USSD for feature phones.
